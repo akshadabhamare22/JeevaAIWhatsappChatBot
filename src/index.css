@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@theme {
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --color-navy: #08204a;
+    --color-brand: #0b55d9;
+    --color-wa: #128c4a;
+    --color-sun: #ffd21e;
+    --color-mist: #eef5ff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+
+/* Hero Animations */
+
+.hero-fade-up {
+    animation: heroFadeUp 0.8s ease both;
+}
+
+.hero-fade-up:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hero-fade-up:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.hero-visual {
+    animation: heroFadeIn 1s ease both;
+    animation-delay: 0.2s;
+}
+
+.hero-float {
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+.hero-mobile-float {
+    animation: mobileFloat 4s ease-in-out infinite;
+}
+
+.hero-notification {
+    animation: notificationFloat 4s ease-in-out infinite;
+}
+
+.hero-notification-delayed {
+    animation: notificationFloat 4s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes heroFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes mobileFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(0deg);
+    }
+}
+
+@keyframes notificationFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-fade-up,
+    .hero-visual,
+    .hero-float,
+    .hero-mobile-float,
+    .hero-notification,
+    .hero-notification-delayed {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   PREMIUM SAAS HERO ANIMATIONS
+===================================== */
+
+.hero-premium-reveal {
+    animation: premiumReveal 0.85s ease both;
+}
+
+.hero-premium-reveal:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hero-premium-reveal:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.hero-premium-reveal:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.hero-premium-visual {
+    animation: premiumVisualReveal 1s ease both;
+    animation-delay: 0.2s;
+}
+
+.hero-dashboard-float {
+    animation: dashboardFloat 6s ease-in-out infinite;
+}
+
+.hero-chat-float {
+    animation: chatFloat 5s ease-in-out infinite;
+}
+
+.hero-notification {
+    animation: notificationFloat 4s ease-in-out infinite;
+}
+
+.hero-notification-delayed {
+    animation: notificationFloat 4s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes premiumReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes premiumVisualReveal {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes dashboardFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes chatFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(1deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(0deg);
+    }
+}
+
+@keyframes notificationFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-dashboard-float {
+        animation-duration: 7s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-premium-reveal,
+    .hero-premium-visual,
+    .hero-dashboard-float,
+    .hero-chat-float,
+    .hero-notification,
+    .hero-notification-delayed {
+        animation: none !important;
+    }
+}
+
+.jv-pop {
+    animation: jv-pop .4s ease both;
+}
+
+@keyframes jv-pop {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jv-pop {
+        animation: none;
+    }
+}
