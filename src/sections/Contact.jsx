@@ -61,105 +61,112 @@ Please contact me with more details.`;
   const contactDetails = [
     {
       icon: Phone,
-      title: "Call Us",
+      title: "Phone",
       value: "+91 98906 69143",
       link: "tel:+919890669143",
     },
     {
       icon: Mail,
-      title: "Email Us",
+      title: "Email",
       value: "softcrowdtech@gmail.com",
       link: "mailto:softcrowdtech@gmail.com",
     },
     {
       icon: MapPin,
-      title: "Our Location",
+      title: "Location",
       value: "Nashik, Maharashtra, India",
       link: null,
     },
   ];
 
+  const inputClass =
+    "w-full bg-transparent py-3 text-sm text-[#172B25] outline-none placeholder:text-gray-400";
+
+  const fieldClass =
+    "mt-2 flex items-center gap-3 border-b border-[#DDE8E0] transition-colors duration-300 focus-within:border-[#128C7E]";
+
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#F5FAF7] px-5 py-24 sm:px-8 lg:px-16"
+      className="bg-white px-5 py-20 sm:px-8 lg:px-16 lg:py-28"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#25D366]/10 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#128C7E]/10 blur-[110px]" />
+      <div className="mx-auto max-w-7xl">
 
-      <div className="relative mx-auto max-w-7xl">
-        {/* Heading */}
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#25D366]/30 bg-white px-4 py-2">
-            <MessageCircle size={15} className="text-[#075E54]" />
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#075E54]">
-              Let's Talk Business
+        {/* Centered Heading */}
+        <div className="mb-16 flex flex-col items-center text-center">
+
+          <div className="mb-5 flex items-center justify-center gap-2 text-[#128C7E]">
+            <span className="h-[2px] w-8 bg-[#25D366]" />
+
+            <span className="text-xs font-bold uppercase tracking-wider">
+              Get in touch
             </span>
+
+            <span className="h-[2px] w-8 bg-[#25D366]" />
           </div>
 
-          <h2 className="text-4xl font-black leading-tight tracking-tight text-[#172B25] sm:text-5xl lg:text-6xl">
-            Ready to Automate?
-            <span className="mt-2 block text-[#075E54]">
-              Let's Get Started.
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-5xl">
+            Let's make your
+            <span className="block text-[#128C7E]">
+              business smarter.
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-500 sm:text-lg">
-            Tell us about your business and requirements. Our team will help
-            you find the right WhatsApp automation solution.
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-500 sm:text-base">
+            Have a project in mind? Tell us what you need.
+            We'll help you find the right WhatsApp automation solution.
           </p>
         </div>
 
-        {/* Contact layout */}
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        {/* Main Layout */}
+        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
 
-          {/* Left contact information */}
-          <div className="relative flex flex-col overflow-hidden rounded-[30px] bg-[#075E54] p-8 text-white sm:p-10">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border-[35px] border-white/[0.06]" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#25D366]/10 blur-3xl" />
+          {/* Contact Information */}
+          <div className="flex flex-col">
+            <div>
+              <div className="mb-8 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E9F8EF] text-[#128C7E]">
+                  <MessageCircle size={19} />
+                </div>
 
-            <div className="relative">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#25D366]">
-                Contact Information
-              </span>
+                <div>
+                  <h3 className="text-base font-bold text-[#172B25]">
+                    Contact Information
+                  </h3>
 
-              <h3 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">
-                Let's Build
-                <span className="block text-[#25D366]">
-                  Something Smart.
-                </span>
-              </h3>
+                  <p className="text-sm leading-7 text-gray-500">
+                    We'd love to hear from you.
+                  </p>
+                </div>
+              </div>
 
-              <p className="mt-5 text-sm leading-7 text-white/70">
-                Have questions about our WhatsApp AI chatbot? Get in touch
-                with us. We're here to help your business communicate smarter.
-              </p>
-
-              <div className="mt-12 space-y-8">
+              <div className="space-y-0">
                 {contactDetails.map((item) => {
                   const Icon = item.icon;
 
                   return (
-                    <div key={item.title} className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#25D366]">
-                        <Icon size={21} />
+                    <div
+                      key={item.title}
+                      className="flex items-center gap-4 border-b border-[#EAF0EB] py-5"
+                    >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3F8F4] text-[#128C7E]">
+                        <Icon size={17} />
                       </div>
 
-                      <div className="min-w-0 pt-1">
-                        <p className="text-xs font-semibold text-white/55">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-gray-400">
                           {item.title}
                         </p>
 
                         {item.link ? (
                           <a
                             href={item.link}
-                            className="mt-1 block break-all text-sm font-bold transition hover:text-[#25D366]"
+                            className="mt-1 block break-all text-sm font-bold text-[#263B32] transition hover:text-[#128C7E]"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="mt-1 text-sm font-bold">
+                          <p className="mt-1 text-sm font-bold text-[#263B32]">
                             {item.value}
                           </p>
                         )}
@@ -168,44 +175,54 @@ Please contact me with more details.`;
                   );
                 })}
               </div>
+            </div>
 
-              <div className="mt-auto pt-14">
-                <a
-                  href="https://wa.me/919890669143"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-[#063D32] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-                >
-                  <MessageCircle size={19} />
-                  Chat on WhatsApp
-                  <ArrowUpRight size={17} />
-                </a>
-              </div>
+            {/* WhatsApp CTA */}
+            <a
+              href="https://wa.me/919890669143"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-9 inline-flex w-fit items-center gap-3 rounded-full bg-[#E9F8EF] px-5 py-3 text-sm font-bold text-[#075E54] transition-all duration-300 hover:bg-[#25D366]"
+            >
+              <MessageCircle size={18} />
+              Chat with us
+              <ArrowUpRight size={16} />
+            </a>
+
+            <div className="mt-auto hidden pt-14 lg:block">
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-300">
+                Engage. Convert. Grow.
+              </p>
             </div>
           </div>
 
-          {/* Right form */}
-          <div className="rounded-[30px] border border-[#E0EBE3] bg-white p-7 shadow-[0_20px_60px_rgba(7,94,84,0.07)] sm:p-10">
-            <div className="mb-8">
-              <h3 className="text-2xl font-black text-[#172B25]">
-                Get Started Today!
+          {/* Contact Form */}
+          <div className="border-t border-[#E6EEE8] pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+            <div className="mb-9">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#128C7E]">
+                Start a conversation
+              </p>
+
+              <h3 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-4xl">
+                Tell us about your project.
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-gray-500">
-                Fill out the form and we'll connect with you.
+              <p className="mt-3 text-sm leading-7 text-gray-500 sm:text-base">
+                Fill in the details below and we'll get back to you.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Name and business */}
-              <div className="grid gap-5 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="space-y-7">
+
+              {/* Name & Business */}
+              <div className="grid gap-7 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs font-bold text-[#263B32]">
-                    Your Name <span className="text-red-500">*</span>
+                  <label className="text-xs font-bold text-[#263B32]">
+                    Your Name <span className="text-[#128C7E]">*</span>
                   </label>
 
-                  <div className="flex items-center gap-3 rounded-xl border border-[#DDE9E1] bg-[#FAFCFA] px-4 transition focus-within:border-[#128C7E]">
-                    <User size={17} className="shrink-0 text-[#128C7E]" />
+                  <div className={fieldClass}>
+                    <User size={16} className="text-[#128C7E]" />
 
                     <input
                       type="text"
@@ -214,18 +231,18 @@ Please contact me with more details.`;
                       onChange={handleChange}
                       placeholder="Enter your name"
                       required
-                      className="w-full bg-transparent py-4 text-sm text-[#172B25] outline-none placeholder:text-gray-400"
+                      className={inputClass}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold text-[#263B32]">
-                    Business Name <span className="text-red-500">*</span>
+                  <label className="text-xs font-bold text-[#263B32]">
+                    Business Name <span className="text-[#128C7E]">*</span>
                   </label>
 
-                  <div className="flex items-center gap-3 rounded-xl border border-[#DDE9E1] bg-[#FAFCFA] px-4 transition focus-within:border-[#128C7E]">
-                    <Building2 size={17} className="shrink-0 text-[#128C7E]" />
+                  <div className={fieldClass}>
+                    <Building2 size={16} className="text-[#128C7E]" />
 
                     <input
                       type="text"
@@ -234,21 +251,21 @@ Please contact me with more details.`;
                       onChange={handleChange}
                       placeholder="Your business name"
                       required
-                      className="w-full bg-transparent py-4 text-sm text-[#172B25] outline-none placeholder:text-gray-400"
+                      className={inputClass}
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Phone and email */}
-              <div className="grid gap-5 sm:grid-cols-2">
+              {/* Phone & Email */}
+              <div className="grid gap-7 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs font-bold text-[#263B32]">
-                    Phone Number <span className="text-red-500">*</span>
+                  <label className="text-xs font-bold text-[#263B32]">
+                    Phone Number <span className="text-[#128C7E]">*</span>
                   </label>
 
-                  <div className="flex items-center gap-3 rounded-xl border border-[#DDE9E1] bg-[#FAFCFA] px-4 transition focus-within:border-[#128C7E]">
-                    <Phone size={17} className="shrink-0 text-[#128C7E]" />
+                  <div className={fieldClass}>
+                    <Phone size={16} className="text-[#128C7E]" />
 
                     <input
                       type="tel"
@@ -258,18 +275,18 @@ Please contact me with more details.`;
                       placeholder="10-digit mobile number"
                       maxLength={10}
                       required
-                      className="w-full bg-transparent py-4 text-sm text-[#172B25] outline-none placeholder:text-gray-400"
+                      className={inputClass}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold text-[#263B32]">
+                  <label className="text-xs font-bold text-[#263B32]">
                     Email Address
                   </label>
 
-                  <div className="flex items-center gap-3 rounded-xl border border-[#DDE9E1] bg-[#FAFCFA] px-4 transition focus-within:border-[#128C7E]">
-                    <Mail size={17} className="shrink-0 text-[#128C7E]" />
+                  <div className={fieldClass}>
+                    <Mail size={16} className="text-[#128C7E]" />
 
                     <input
                       type="email"
@@ -277,7 +294,7 @@ Please contact me with more details.`;
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@example.com"
-                      className="w-full bg-transparent py-4 text-sm text-[#172B25] outline-none placeholder:text-gray-400"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -285,40 +302,42 @@ Please contact me with more details.`;
 
               {/* Requirements */}
               <div>
-                <label className="mb-2 block text-xs font-bold text-[#263B32]">
-                  Tell Us About Your Requirements
+                <label className="text-xs font-bold text-[#263B32]">
+                  Your Requirements
                 </label>
 
                 <textarea
                   name="requirements"
                   value={formData.requirements}
                   onChange={handleChange}
-                  rows={5}
-                  placeholder="Tell us what kind of WhatsApp automation you need..."
-                  className="w-full resize-none rounded-xl border border-[#DDE9E1] bg-[#FAFCFA] px-4 py-4 text-sm text-[#172B25] outline-none transition placeholder:text-gray-400 focus:border-[#128C7E]"
+                  rows={4}
+                  placeholder="Tell us about your WhatsApp automation needs..."
+                  className="mt-3 w-full resize-none border-b border-[#DDE8E0] bg-transparent py-3 text-sm leading-7 text-[#172B25] outline-none transition-colors placeholder:text-gray-400 focus:border-[#128C7E]"
                 />
               </div>
 
               {/* Error */}
               {error && (
-                <p className="rounded-xl bg-red-50 px-4 py-3 text-xs font-semibold text-red-600">
+                <p className="text-xs font-bold text-red-600">
                   {error}
                 </p>
               )}
 
               {/* Submit */}
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#075E54] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#128C7E]"
-              >
-                Send Inquiry on WhatsApp
-                <Send size={17} />
-              </button>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-3 rounded-full bg-[#075E54] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#128C7E]"
+                >
+                  Send Inquiry
+                  <Send size={16} />
+                </button>
 
-              <p className="flex items-center justify-center gap-2 text-center text-[11px] leading-5 text-gray-400">
-                <CheckCircle2 size={14} className="shrink-0 text-[#128C7E]" />
-                Your details will be shared with us through WhatsApp.
-              </p>
+                <p className="flex items-center gap-2 text-xs font-medium text-gray-400">
+                  <CheckCircle2 size={15} className="shrink-0 text-[#128C7E]" />
+                  Sent securely through WhatsApp
+                </p>
+              </div>
             </form>
           </div>
         </div>

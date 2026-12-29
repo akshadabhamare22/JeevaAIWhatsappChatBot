@@ -179,43 +179,297 @@
 // }
 
 // export default Features;
-
-
 import { useState } from "react";
-import { Bot, Languages, ClipboardList, Headset, Send } from "lucide-react";
+import {
+  Bot,
+  Languages,
+  ClipboardList,
+  Headset,
+  Send,
+  ArrowUpRight,
+  Check,
+} from "lucide-react";
 
 const items = [
-  [Bot, "AI replies", "Answers common questions about your courses and services as soon as they arrive."],
-  [Languages, "Multilingual support", "Chats with people in English, Hindi and Marathi."],
-  [ClipboardList, "Enquiry tracking", "See each request move from new to contacted, completed or closed."],
-  [Headset, "Live staff takeover", "Your team can step into a conversation when a person needs help."],
-  [Send, "Templates and campaigns", "Send WhatsApp-approved messages to people who have opted in."],
+  {
+    icon: Bot,
+    number: "01",
+    title: "AI-powered replies",
+    description:
+      "Answer common questions about your courses and services instantly, even when your team is unavailable.",
+    points: ["Instant responses", "Automated FAQs", "24/7 availability"],
+    preview: "Hello! 👋 How can we help you today?",
+    response: "I'd like to know more about your courses.",
+  },
+  {
+    icon: Languages,
+    number: "02",
+    title: "Multilingual conversations",
+    description:
+      "Make every conversation comfortable with support for English, Hindi and Marathi.",
+    points: ["English", "Hindi", "Marathi"],
+    preview: "नमस्कार! आम्ही तुम्हाला कशी मदत करू शकतो?",
+    response: "मला कोर्सबद्दल माहिती हवी आहे.",
+  },
+  {
+    icon: ClipboardList,
+    number: "03",
+    title: "Enquiry management",
+    description:
+      "Keep every enquiry organised and follow its progress from the first message to completion.",
+    points: ["Track new enquiries", "Monitor follow-ups", "Manage status"],
+    preview: "New enquiry received",
+    response: "Status updated: Contacted",
+  },
+  {
+    icon: Headset,
+    number: "04",
+    title: "Human handover",
+    description:
+      "Let your staff take over a conversation whenever someone needs personal attention.",
+    points: ["Live staff takeover", "Personal assistance", "Smooth handover"],
+    preview: "Connecting you with our team...",
+    response: "A team member has joined the chat.",
+  },
+  {
+    icon: Send,
+    number: "05",
+    title: "Templates & campaigns",
+    description:
+      "Reach opted-in customers with WhatsApp-approved templates and campaign messages.",
+    points: ["Approved templates", "Customer updates", "Campaign messaging"],
+    preview: "Your admission enquiry is received!",
+    response: "Thank you. We will contact you shortly.",
+  },
 ];
 
 export default function Features() {
   const [active, setActive] = useState(0);
-  const [Icon, title, text] = items[active];
+  const selected = items[active];
+  const ActiveIcon = selected.icon;
 
   return (
-    <section id="features" className="bg-white py-24 text-[#172B25]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="max-w-xl text-4xl font-extrabold tracking-tight sm:text-5xl">What Jeeva AI does for your team</h2>
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            {items.map(([I, name], i) => (
-              <button key={name} aria-pressed={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)}
-                className={`flex items-center gap-4 rounded-2xl px-5 py-4 text-left text-lg font-bold transition-all duration-300 ${i === active ? "translate-x-2 bg-[#06362f] text-white" : "hover:bg-[#eef8f2]"}`}>
-                <I size={22} aria-hidden="true" /> {name}
-              </button>
-            ))}
+    <section
+      id="features"
+      className="overflow-hidden bg-white px-5 py-20 text-[#172B25] sm:px-8 lg:px-16 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+
+        {/* Section Heading */}
+        <div className="mb-14 flex flex-col items-center text-center">
+          <div className="mb-5 flex items-center justify-center gap-2 text-[#128C7E]">
+            <span className="h-[2px] w-8 bg-[#25D366]" />
+            <span className="text-xs font-bold uppercase tracking-[0.16em]">
+              What we offer
+            </span>
+            <span className="h-[2px] w-8 bg-[#25D366]" />
           </div>
-          <div key={title} className="jv-pop flex min-h-[320px] flex-col justify-end rounded-[2rem] bg-[#e4f7ec] p-10">
-            <Icon size={72} className="mb-auto text-[#128C7E]" aria-hidden="true" />
-            <h3 className="mt-8 text-3xl font-extrabold">{title}</h3>
-            <p className="mt-3 text-lg leading-8 text-[#172B25]/70">{text}</p>
+
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-5xl">
+            One platform.
+            <span className="block text-[#07875C]">
+              Smarter conversations.
+            </span>
+          </h2>
+
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-500 sm:text-base">
+            Everything your team needs to manage WhatsApp conversations,
+            support enquiries and build better customer relationships.
+          </p>
+        </div>
+
+        {/* Interactive Feature Explorer */}
+        <div className="grid overflow-hidden rounded-2xl border border-[#E6EEE8] lg:grid-cols-[0.9fr_1.1fr]">
+
+          {/* Feature List */}
+          <div className="bg-white p-5 sm:p-8 lg:p-10">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                Explore features
+              </span>
+
+              <span className="text-xs font-bold text-[#128C7E]">
+                0{active + 1} / 05
+              </span>
+            </div>
+
+            <div className="space-y-1">
+              {items.map((item, index) => {
+                const ItemIcon = item.icon;
+                const isActive = active === index;
+
+                return (
+                  <button
+                    key={item.number}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActive(index)}
+                    onMouseEnter={() => setActive(index)}
+                    className={`group flex w-full items-center gap-4 rounded-xl border-b border-[#EDF2EE] px-3 py-5 text-left transition-all duration-300 ${
+                      isActive
+                        ? "bg-[#F0F9F3]"
+                        : "hover:bg-[#F8FBF9]"
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-bold tabular-nums ${
+                        isActive ? "text-[#128C7E]" : "text-gray-300"
+                      }`}
+                    >
+                      {item.number}
+                    </span>
+
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
+                        isActive
+                          ? "bg-[#075E54] text-white"
+                          : "bg-[#F3F7F4] text-[#648078] group-hover:bg-[#E9F8EF]"
+                      }`}
+                    >
+                      <ItemIcon size={19} />
+                    </div>
+
+                    <span
+                      className={`flex-1 text-sm font-bold sm:text-base ${
+                        isActive ? "text-[#075E54]" : "text-[#344B41]"
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+
+                    <ArrowUpRight
+                      size={17}
+                      className={`transition-all duration-300 ${
+                        isActive
+                          ? "translate-x-0 text-[#128C7E] opacity-100"
+                          : "-translate-x-1 text-gray-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Feature Preview */}
+          <div className="relative flex min-h-[480px] flex-col justify-between overflow-hidden bg-[#F0F8F2] p-7 sm:p-10 lg:p-12">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#128C7E]/10" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-[#128C7E]/10" />
+
+            <div key={selected.number} className="jv-feature-enter relative">
+              <div className="flex items-center justify-between">
+                <span className="rounded-full border border-[#128C7E]/20 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#075E54]">
+                  Feature {selected.number}
+                </span>
+
+                <ActiveIcon size={25} className="text-[#128C7E]" />
+              </div>
+
+              <h3 className="mt-10 max-w-md text-3xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-4xl">
+                {selected.title}
+              </h3>
+
+              <p className="mt-4 max-w-md text-sm leading-7 text-[#52665D] sm:text-base">
+                {selected.description}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-2">
+                {selected.points.map((point) => (
+                  <span
+                    key={point}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D6E9DC] bg-white/70 px-3 py-2 text-xs font-semibold text-[#345B49]"
+                  >
+                    <Check size={13} className="text-[#128C7E]" />
+                    {point}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* WhatsApp Conversation Preview */}
+            <div
+              key={`preview-${selected.number}`}
+              className="jv-chat-enter relative mt-12 max-w-md self-end"
+            >
+              <div className="overflow-hidden rounded-2xl border border-[#DDEAE0] bg-white shadow-[0_12px_40px_rgba(7,94,84,0.06)]">
+                <div className="flex items-center gap-3 border-b border-[#EDF2EE] px-4 py-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#075E54] text-white">
+                    <Bot size={19} />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-bold text-[#172B25]">
+                      Jeeva AI
+                    </p>
+
+                    <p className="text-xs font-medium text-[#128C7E]">
+                      <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                      Online
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 bg-[#F7FAF7] p-4">
+                  <div className="max-w-[90%] rounded-xl rounded-tl-none bg-white px-4 py-3 text-xs leading-5 text-[#344B41] shadow-sm">
+                    {selected.preview}
+                  </div>
+
+                  <div className="ml-auto max-w-[90%] rounded-xl rounded-tr-none bg-[#DDF5E5] px-4 py-3 text-xs leading-5 text-[#24543C]">
+                    {selected.response}
+                  </div>
+
+                  <p className="pt-1 text-right text-xs text-gray-400">
+                    Example conversation
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        {/* Bottom Note */}
+        <div className="mt-7 flex flex-col gap-3 border-t border-[#E8EFEA] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-gray-400">
+            Designed to make every customer conversation count.
+          </p>
+
+          <a
+            href="#demo"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#075E54] transition-colors hover:text-[#128C7E]"
+          >
+            See how it works
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
+
+      <style>{`
+        @keyframes featureEnter {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .jv-feature-enter {
+          animation: featureEnter 0.4s ease both;
+        }
+
+        .jv-chat-enter {
+          animation: featureEnter 0.45s ease both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .jv-feature-enter,
+          .jv-chat-enter {
+            animation: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }

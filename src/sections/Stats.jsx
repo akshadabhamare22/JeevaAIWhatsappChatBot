@@ -22,7 +22,7 @@ const stats = [
     id: 2,
     icon: Languages,
     label: "Multi-language",
-    title: " Languages",
+    title: "Languages",
     description:
       "Communicate naturally with customers in English, Hindi, Marathi and Hinglish.",
     tag: "Speak their language",
@@ -59,31 +59,32 @@ export default function Stats() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
-        {/* Section heading */}
+        {/* Section Heading */}
         <div className="mx-auto mb-14 max-w-3xl text-center">
 
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#25D366]/30 bg-[#F0F8F4] px-4 py-2">
             <span className="h-2 w-2 rounded-full bg-[#25D366]" />
-            <span className="text-xs font-bold tracking-[0.15em] text-[#075E54]">
-              BUSINESS MADE SMARTER
+
+            <span className="text-xs font-bold uppercase tracking-wider text-[#075E54]">
+              Business Made Smarter
             </span>
           </div>
 
-          <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-black leading-tight tracking-[-0.045em] text-[#172B25]">
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#172B25] sm:text-5xl">
             More Conversations.
             <span className="block text-[#075E54]">
               More Possibilities.
             </span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-gray-500 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-500 sm:text-base">
             Give your business the power to respond faster, manage inquiries
             smarter and build better customer relationships with WhatsApp AI
             automation.
           </p>
         </div>
 
-        {/* Feature cards */}
+        {/* Feature Cards */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
           {stats.map((item) => {
@@ -98,7 +99,7 @@ export default function Stats() {
                     : "border-gray-100 bg-[#F8FBF9] text-[#172B25] hover:border-[#25D366]/50"
                 }`}
               >
-                {/* Decorative circle */}
+                {/* Decorative Circle */}
                 <div
                   className={`absolute -right-12 -top-12 h-36 w-36 rounded-full transition-transform duration-500 group-hover:scale-125 ${
                     item.featured
@@ -120,7 +121,7 @@ export default function Stats() {
 
                 {/* Label */}
                 <p
-                  className={`relative text-xs font-bold uppercase tracking-[0.13em] ${
+                  className={`relative text-xs font-bold uppercase tracking-wider ${
                     item.featured
                       ? "text-white/65"
                       : "text-[#128C7E]"
@@ -129,10 +130,12 @@ export default function Stats() {
                   {item.label}
                 </p>
 
-                {/* Main value */}
+                {/* Main Value */}
                 <h3
-                  className={`relative mt-3 text-[clamp(1.8rem,2.5vw,2.35rem)] font-black tracking-[-0.045em] ${
-                    item.featured ? "text-white" : "text-[#075E54]"
+                  className={`relative mt-3 text-3xl font-bold tracking-tight ${
+                    item.featured
+                      ? "text-white"
+                      : "text-[#075E54]"
                   }`}
                 >
                   {item.title}
@@ -140,7 +143,7 @@ export default function Stats() {
 
                 {/* Description */}
                 <p
-                  className={`relative mt-4 min-h-[100px] text-sm leading-7 ${
+                  className={`relative mt-4 min-h-[100px] text-sm leading-7 sm:text-base ${
                     item.featured
                       ? "text-white/75"
                       : "text-gray-500"
@@ -149,7 +152,7 @@ export default function Stats() {
                   {item.description}
                 </p>
 
-                {/* Bottom tag */}
+                {/* Bottom Tag */}
                 <div
                   className={`relative mt-6 flex items-center justify-between border-t pt-5 ${
                     item.featured
@@ -158,7 +161,7 @@ export default function Stats() {
                   }`}
                 >
                   <span
-                    className={`text-xs font-semibold ${
+                    className={`text-xs font-bold ${
                       item.featured
                         ? "text-[#b8f5d0]"
                         : "text-[#075E54]"
@@ -181,8 +184,6 @@ export default function Stats() {
           })}
 
         </div>
-
-       
       </div>
     </section>
   );

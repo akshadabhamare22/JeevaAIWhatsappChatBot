@@ -406,73 +406,127 @@
 //     </section>
 //   );
 // }
-
-
-import { useEffect, useState } from "react";
-
-const chats = {
-  English: ["Hi, do you guide for MPSC?", "Yes! We guide for MPSC, Police, Banking and more. Would you like a counselling call?", "Yes, tomorrow", "Noted. Our team will call you tomorrow."],
-  "हिन्दी": ["क्या MPSC की तैयारी में मदद मिलेगी?", "जी हाँ! MPSC, Police, Banking और अन्य exams की जानकारी मिलेगी। क्या आप counselling call चाहेंगे?", "हाँ, कल", "ठीक है। हमारी team कल आपको call करेगी।"],
-  "मराठी": ["MPSC साठी मार्गदर्शन मिळेल का?", "हो! MPSC, Police, Banking आणि इतर exams बद्दल माहिती मिळेल. Counselling call हवा आहे का?", "हो, उद्या", "नोंद झाली. आमची team उद्या call करेल."],
-};
-
 const CSS = `
-.jv-in{animation:jv-in .5s cubic-bezier(.2,.9,.3,1.2) both}
-.jv-up{animation:jv-in .8s ease both}
-@keyframes jv-in{from{opacity:0;transform:translateY(18px) scale(.96)}}
-@media (prefers-reduced-motion:reduce){.jv-in,.jv-up{animation:none}}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+.hero { width: 100%; background: #043326; overflow: hidden; }
+.hero { scroll-margin-top: 84px; }
+.hero__stage { position: relative; aspect-ratio: 1672 / 941; }
+.hero__bg,
+.hero__overlay { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero__bg { object-fit: cover; }
+.hero__overlay { font-family: "Inter", system-ui, sans-serif; }
+.hero__btn { cursor: pointer; }
+.hero__btn rect { transition: filter 0.2s; }
+.hero__btn:hover rect { filter: brightness(1.12); }
+.hero__btn:focus-visible rect { stroke: #fff; stroke-width: 3px; }
+.hero__phone { display: none; }
+
+/* Phones: text on top, artwork below */
+@media (max-width: 767px) {
+  .hero__stage { aspect-ratio: 880 / 690; overflow: hidden; }
+  .hero__bg { display: none; }
+  .hero__overlay {
+    width: 190%;              /* 1672 / 880 */
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    inset: auto;
+    left: -5.7%;
+    top: -19.5%;
+  }
+  .hero__phone { display: block; width: 100%; height: auto; }
+}
 `;
 
-export default function Hero() {
-  const [lang, setLang] = useState("English");
-  const [shown, setShown] = useState(1);
+const BG = "/images/hero-bg.webp";
+const PHONE = "/images/hero-phone.webp";
 
-  useEffect(() => {
-    if (shown >= 4) return;
-    const t = setTimeout(() => setShown((n) => n + 1), 1100);
-    return () => clearTimeout(t);
-  }, [shown, lang]);
+const WA = "M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Z";
+const HANDSET = "M8.6 7c.3 0 .6 0 .8.5l.9 2.1c.1.3 0 .5-.6 1.200.9 1.800 2.200 3 4 3.800.6-.7.8-1.200 1.200-1.100l2 1c.3.200.2 1.200-.4 1.900-.7.800-1.900 1-3.200.600-3.500-1.100-6.300-4.400-6.700-6.400-.3-1.500.6-2.900 1.200-3.400.3-.2.500-.2.800-.2Z";
 
+/* textLength locks every line to the same width as the design */
+function T({ x, y, w, size, weight = 400, fill = "#fff", children }) {
   return (
-    <section id="home" className="overflow-hidden bg-[#06362f] pb-20 pt-32 text-white">
-      <style>{CSS}</style>
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
-        <div className="jv-up">
-          <h1 className="text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-7xl">
-            Jeeva AI answers every WhatsApp enquiry
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
-            AI-powered enquiry and counselling in English, Hindi and Marathi. Capture leads, follow up and let your staff take over when needed.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a href="#contact" className="rounded-full bg-[#25D366] px-8 py-4 font-bold text-[#06362f] transition hover:-translate-y-1">Book a demo</a>
-            <a href="#demo" className="rounded-full border border-white/30 px-8 py-4 font-bold transition hover:bg-white/10">Try the chat</a>
-          </div>
-          <p className="mt-10 text-sm text-white/60">Used by Pratham Foundation. Built by Softcrowd Technologies.</p>
-        </div>
+    <text x={x} y={y} fontSize={size} fontWeight={weight} fill={fill}
+      textLength={w} lengthAdjust="spacingAndGlyphs">
+      {children}
+    </text>
+  );
+}
 
-        <div className="mx-auto w-full max-w-sm">
-          <div className="mb-4 flex justify-center gap-2" aria-label="Choose chat language">
-            {Object.keys(chats).map((l) => (
-              <button key={l} aria-pressed={l === lang} onClick={() => { setLang(l); setShown(1); }}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition ${l === lang ? "bg-white text-[#06362f]" : "bg-white/10 hover:bg-white/20"}`}>
-                {l}
-              </button>
-            ))}
-          </div>
-          <div className="overflow-hidden rounded-[2rem] border-8 border-[#031f1b] bg-[#efeae2] shadow-2xl">
-            <div className="bg-[#075E54] px-5 py-4">
-              <p className="font-bold">Pratham Foundation</p>
-              <p className="text-xs text-white/70">Jeeva AI sample chat</p>
-            </div>
-            <div className="flex h-[360px] flex-col justify-end gap-3 p-4 text-sm leading-6 text-[#172B25]">
-              {chats[lang].slice(0, shown).map((m, i) => (
-                <p key={lang + i} className={`jv-in max-w-[85%] rounded-2xl px-4 py-2 shadow-sm ${i % 2 ? "self-start bg-white" : "self-end bg-[#d9fdd3]"}`}>{m}</p>
-              ))}
-            </div>
-          </div>
-        </div>
+function WhatsAppIcon({ x, y, size, color, inner }) {
+  return (
+    <svg x={x} y={y} width={size} height={size} viewBox="0 0 24 24">
+      <path d={WA} fill={color} />
+      <path d={HANDSET} fill={inner} />
+    </svg>
+  );
+}
+
+export default function Hero({ demoHref = "#demo", chatbotHref = "#chatbot" }) {
+  return (
+    <section id="home" className="hero">
+      <style>{CSS}</style>
+      <div className="hero__stage">
+        <img className="hero__bg" src={BG} alt="Jeeva AI WhatsApp chat for Pratham Foundation" />
+
+        <svg className="hero__overlay" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+          <rect x="82" y="165" width="304" height="52" rx="26" fill="none" stroke="#2fbf74" strokeWidth="1.6" />
+          <circle cx="111" cy="191" r="10" fill="#35e07f" />
+          <T x="137" y="198" w="224" size="20" weight="600">WhatsApp AI Automation</T>
+
+          <g role="heading" aria-level="1" aria-label="Every enquiry deserves an instant answer.">
+            <T x="80" y="320" w="813" size="76" weight="700">Every enquiry deserves</T>
+            <T x="80" y="403" w="782" size="83" weight="700" fill="#35e07f">an instant answer.</T>
+          </g>
+          <path d="M86 439 Q145 423 216 422" fill="none" stroke="#35e07f" strokeWidth="7" strokeLinecap="round" />
+
+          <g opacity="0.93">
+            <text x="81" y="499" fontSize="23" fill="#fff" textLength="633" lengthAdjust="spacingAndGlyphs">
+              Meet <tspan fontWeight="700">Jeeva AI</tspan> — your intelligent WhatsApp assistant that
+            </text>
+            <T x="81" y="533" w="694" size="23">answers questions, captures enquiries and keeps conversations</T>
+            <T x="81" y="567" w="429" size="23">moving, even when your team is away.</T>
+          </g>
+
+          <a href={demoHref} className="hero__btn">
+            <rect x="81" y="614" width="298" height="74" rx="37" fill="#35e07f" />
+            <T x="121" y="659" w="184" size="22" weight="600" fill="#04271c">Book a free demo</T>
+            <path d="M326 660 L342 644 M329 644 H342 V657" fill="none" stroke="#04271c" strokeWidth="3" />
+          </a>
+
+          <a href={chatbotHref} className="hero__btn">
+            <rect x="406" y="615" width="261" height="73" rx="36.5" fill="transparent" stroke="#4fb98a" strokeWidth="1.8" />
+            <WhatsAppIcon x={432} y={634} size={36} color="#fff" inner="#1fae5b" />
+            <T x="484" y="659" w="146" size="21" weight="600">Explore chatbot</T>
+          </a>
+
+          {/* globe */}
+          <g fill="none" stroke="#35e07f" strokeWidth="2.6">
+            <circle cx="98" cy="750" r="14" />
+            <ellipse cx="98" cy="750" rx="6.5" ry="14" />
+            <path d="M84 750 H112" />
+          </g>
+          <T x="130" y="758" w="108" size="20">3 Languages</T>
+
+          <path d="M312 734 L296 753 H306 L303 767 L320 746 H309 Z" fill="#35e07f" />
+          <T x="337" y="758" w="155" size="20">Smart Automation</T>
+
+          <path d="M566 734 L580 739 V750 Q579 761 566 767 Q553 761 552 750 V739 Z" fill="#35e07f" />
+          <path d="M559 750 L564 755 L573 745" fill="none" stroke="#063526" strokeWidth="3" />
+          <T x="598" y="758" w="150" size="20">Human Handover</T>
+
+          <path d="M266 734 V768 M521 734 V768" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
+
+          <text x="81" y="814" fontSize="17" fill="#d5e6de" textLength="456" lengthAdjust="spacingAndGlyphs">
+            Used by <tspan fontWeight="600" fill="#fff">Pratham Foundation</tspan> · Built by{" "}
+            <tspan fontWeight="600" fill="#fff">Softcrowd Technologies</tspan>
+          </text>
+          <path d="M552 809 H632" stroke="#ffffff" strokeOpacity="0.3" />
+        </svg>
       </div>
+
+      <img className="hero__phone" src={PHONE} alt="" />
     </section>
   );
 }

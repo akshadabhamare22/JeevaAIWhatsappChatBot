@@ -168,39 +168,333 @@
 // }
 
 // export default HowItWorks;
-
-
 import { useState } from "react";
+import {
+  Smartphone,
+  Settings2,
+  MessageCircle,
+  ArrowRight,
+  Check,
+  ArrowUpRight,
+} from "lucide-react";
 
 const steps = [
-  ["Connect your WhatsApp number", "We set up the Meta WhatsApp API for your business number."],
-  ["Add your organisation’s details", "Enter your contact details, menu and common questions in the admin panel."],
-  ["Start receiving enquiries", "Jeeva AI replies to people, and new requests appear on your dashboard."],
+  {
+    number: "01",
+    title: "Connect WhatsApp",
+    subtitle: "Start with your business number.",
+    description:
+      "We connect your business number to the Meta WhatsApp Business API and prepare it for automated conversations.",
+    icon: Smartphone,
+    details: [
+      "Business number connection",
+      "Meta API configuration",
+      "WhatsApp setup",
+    ],
+    previewTitle: "WhatsApp Connected",
+    previewText: "Your business number is ready to receive messages.",
+    previewStatus: "Connection successful",
+  },
+  {
+    number: "02",
+    title: "Set up your organisation",
+    subtitle: "Make Jeeva AI yours.",
+    description:
+      "Add your organisation's information, contact details, services and frequently asked questions through the admin panel.",
+    icon: Settings2,
+    details: [
+      "Organisation details",
+      "Services and FAQs",
+      "Admin panel configuration",
+    ],
+    previewTitle: "Organisation Profile",
+    previewText: "Your business information is ready for Jeeva AI.",
+    previewStatus: "Profile configured",
+  },
+  {
+    number: "03",
+    title: "Start receiving enquiries",
+    subtitle: "Let conversations begin.",
+    description:
+      "Jeeva AI starts responding to incoming enquiries while your team can monitor requests and take over whenever needed.",
+    icon: MessageCircle,
+    details: [
+      "Automated AI replies",
+      "Enquiry dashboard",
+      "Live staff takeover",
+    ],
+    previewTitle: "You're Live!",
+    previewText:
+      "A new customer enquiry has arrived. Jeeva AI is ready to respond.",
+    previewStatus: "Automation active",
+  },
 ];
 
 export default function HowItWorks() {
-  const [step, setStep] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+
+  const current = steps[activeStep];
+  const ActiveIcon = current.icon;
 
   return (
-    <section id="how-it-works" className="bg-[#06362f] py-24 text-white">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Go live in three steps</h2>
-        <div className="mt-12 h-2 rounded-full bg-white/15">
-          <div className="h-full rounded-full bg-[#25D366] transition-all duration-700" style={{ width: `${((step + 1) / 3) * 100}%` }} />
+    <section
+      id="how-it-works"
+      className="overflow-hidden bg-[#06362F] px-5 py-20 text-white sm:px-8 lg:px-16 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+
+        {/* Centered Heading */}
+        <div className="mb-16 flex flex-col items-center text-center">
+
+          <div className="mb-5 flex items-center justify-center gap-2 text-[#25D366]">
+            <span className="h-[2px] w-8 bg-[#25D366]" />
+
+            <span className="text-xs font-bold uppercase tracking-[0.16em]">
+              Simple process
+            </span>
+
+            <span className="h-[2px] w-8 bg-[#25D366]" />
+          </div>
+
+          <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+            From setup to
+            <span className="block text-[#25D366]">
+              smart conversations.
+            </span>
+          </h2>
+
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
+            Getting started with Jeeva AI is simple. Three straightforward
+            steps are all it takes to get your WhatsApp automation running.
+          </p>
         </div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {steps.map(([title, text], i) => (
-            <li key={title}>
-              <button aria-pressed={i === step} onClick={() => setStep(i)} onMouseEnter={() => setStep(i)}
-                className={`h-full w-full rounded-3xl p-7 text-left transition-all duration-300 ${i === step ? "-translate-y-2 bg-white text-[#06362f]" : "bg-white/10"}`}>
-                <span className="text-4xl font-extrabold text-[#25D366]">{i + 1}</span>
-                <span className="mt-5 block text-xl font-bold">{title}</span>
-                <span className="mt-3 block leading-7 opacity-75">{text}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
+
+        {/* Main Journey */}
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+
+          {/* Timeline */}
+          <div>
+            <div className="mb-8 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-white/40">
+                Your setup journey
+              </span>
+
+              <span className="text-xs font-bold text-[#25D366]">
+                STEP 0{activeStep + 1} / 03
+              </span>
+            </div>
+
+            <div className="relative">
+
+              {/* Timeline line */}
+              <div className="absolute bottom-12 left-[19px] top-7 w-px bg-white/15" />
+
+              <div
+                className="absolute left-[19px] top-7 w-px bg-[#25D366] transition-all duration-500"
+                style={{
+                  height: `${activeStep * 50}%`,
+                  maxHeight: "calc(100% - 48px)",
+                }}
+              />
+
+              <div className="space-y-3">
+                {steps.map((item, index) => {
+                  const Icon = item.icon;
+                  const isActive = activeStep === index;
+                  const isCompleted = index < activeStep;
+
+                  return (
+                    <button
+                      key={item.number}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setActiveStep(index)}
+                      onMouseEnter={() => setActiveStep(index)}
+                      className={`group relative flex w-full items-start gap-5 rounded-2xl p-4 text-left transition-all duration-300 sm:p-5 ${
+                        isActive
+                          ? "bg-white/[0.09]"
+                          : "hover:bg-white/[0.04]"
+                      }`}
+                    >
+                      <div
+                        className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isActive
+                            ? "border-[#25D366] bg-[#25D366] text-[#06362F]"
+                            : isCompleted
+                              ? "border-[#25D366] bg-[#25D366]/15 text-[#25D366]"
+                              : "border-white/20 bg-[#06362F] text-white/50"
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <Check size={17} />
+                        ) : (
+                          <Icon size={17} />
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1 pb-1">
+                        <div className="flex items-center justify-between gap-3">
+                          <span
+                            className={`text-sm font-bold transition-colors sm:text-base ${
+                              isActive ? "text-white" : "text-white/65"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+
+                          <ArrowUpRight
+                            size={17}
+                            className={`shrink-0 transition-all duration-300 ${
+                              isActive
+                                ? "text-[#25D366] opacity-100"
+                                : "text-white/30 opacity-0 group-hover:opacity-100"
+                            }`}
+                          />
+                        </div>
+
+                        <p className="mt-2 text-xs leading-6 text-white/40 sm:text-sm">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Dynamic Preview Panel */}
+          <div
+            key={current.number}
+            className="jv-step-enter relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0B453B] p-7 sm:p-10 lg:p-12"
+          >
+            {/* Decorative elements */}
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/[0.06]" />
+
+            <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-white/[0.06]" />
+
+            <div className="relative">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#25D366]">
+                  Step {current.number}
+                </span>
+
+                <span className="rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/50">
+                  Setup process
+                </span>
+              </div>
+
+              <h3 className="mt-9 max-w-lg text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                {current.title}
+              </h3>
+
+              <p className="mt-4 max-w-lg text-sm leading-7 text-white/55 sm:text-base">
+                {current.description}
+              </p>
+
+              <div className="mt-8 space-y-3">
+                {current.details.map((detail) => (
+                  <div
+                    key={detail}
+                    className="flex items-center gap-3 text-sm font-medium text-white/75"
+                  >
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                      <Check size={12} />
+                    </span>
+
+                    {detail}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Preview Card */}
+            <div className="relative mt-12 rounded-2xl border border-white/10 bg-[#06362F]/70 p-5 sm:p-6">
+              <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                  <ActiveIcon size={19} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-white">
+                    {current.previewTitle}
+                  </p>
+
+                  <p className="mt-1 text-xs text-white/40">
+                    Jeeva AI setup
+                  </p>
+                </div>
+
+                <span className="flex items-center gap-1.5 text-xs font-bold text-[#25D366]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                  Active
+                </span>
+              </div>
+
+              <p className="py-5 text-sm leading-7 text-white/65">
+                {current.previewText}
+              </p>
+
+              <div className="flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-bold text-[#25D366]">
+                <Check size={14} />
+                {current.previewStatus}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Progress */}
+        <div className="mt-12 flex items-center gap-4 border-t border-white/10 pt-6">
+          <div className="flex flex-1 gap-2">
+            {steps.map((item, index) => (
+              <button
+                key={item.number}
+                type="button"
+                aria-label={`Go to step ${index + 1}`}
+                aria-pressed={activeStep === index}
+                onClick={() => setActiveStep(index)}
+                className={`h-1 flex-1 rounded-full transition-all duration-500 ${
+                  index <= activeStep ? "bg-[#25D366]" : "bg-white/15"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setActiveStep((activeStep + 1) % steps.length)
+            }
+            className="inline-flex shrink-0 items-center gap-2 text-xs font-bold text-white/65 transition hover:text-[#25D366]"
+          >
+            Next step
+            <ArrowRight size={15} />
+          </button>
+        </div>
       </div>
+
+      <style>{`
+        @keyframes jvStepEnter {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .jv-step-enter {
+          animation: jvStepEnter 0.4s ease both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .jv-step-enter {
+            animation: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
