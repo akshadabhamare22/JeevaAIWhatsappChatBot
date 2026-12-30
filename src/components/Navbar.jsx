@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
-import LOGO_DROP from "../assets/water-drop.png";
-import LOGO_TREE from "../assets/JeevaTree.png";
+// ✅ Drop काढून टाकला, फक्त Tree आणि WhatsApp Chatbot ठेवले
+import LOGO_TREE from "../assets/JeevaTree2.png";
+import LOGO_BOT from "../assets/Jeevawhatsappchatbot.png";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -14,16 +15,19 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-function WaterLogo({ tree }) {
+function TreeBotLogo({ active }) {
   return (
-    <div className={`logo-orb ${tree ? "show-tree" : ""}`}>
-      <div className="logo-layer is-drop">
-        <img src={LOGO_DROP} alt="JeevaAI Water Drop" />
-      </div>
-
+    <div className={`logo-orb ${active ? "is-active" : ""}`}>
+      {/* Default: Jeeva Tree */}
       <div className="logo-layer is-tree">
         <img src={LOGO_TREE} alt="JeevaAI Tree" />
       </div>
+
+      {/* Hover / Active: WhatsApp Chatbot (Circular Move) */}
+      <div className="logo-layer is-bot">
+        <img src={LOGO_BOT} alt="JeevaAI WhatsApp Chatbot" />
+      </div>
+
       <span className="logo-glow" />
     </div>
   );
@@ -37,28 +41,25 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   // Always start at the hero after a refresh
-useEffect(() => {
-  // Browser's automatic scroll restoration बंद करा
-  window.history.scrollRestoration = "manual";
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
 
-  // Refresh झाल्यावर URL मधील previous section hash काढा
-  if (window.location.hash) {
-    window.history.replaceState(
-      null,
-      "",
-      window.location.pathname + window.location.search
-    );
-  }
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
 
-  // First section वर scroll करा
-  requestAnimationFrame(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
     });
-  });
-}, []);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,14 +93,17 @@ useEffect(() => {
       window.removeEventListener("jeeva-call-state", handleCallState);
   }, []);
 
-
   const closeMenu = () => setMenuOpen(false);
+  const isLogoActive = hover || callLive;
 
   return (
     <>
-      <nav
-        className={`navbar-main ${scrolled ? "navbar-scrolled" : ""}`}
-      >
+      {/* Exact JeevaAI image font style */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Elsie+Swash+Caps:wght@400;900&family=Elsie:wght@400;700;900&display=swap');
+      `}</style>
+
+      <nav className={`navbar-main ${scrolled ? "navbar-scrolled" : ""}`}>
         <div className="navbar-container">
           {/* LOGO */}
           <a
@@ -110,8 +114,10 @@ useEffect(() => {
             onFocus={() => setHover(true)}
             onBlur={() => setHover(false)}
           >
-            <WaterLogo tree={hover || callLive} />
-            <span className="brand-name">JeevaAI</span>
+            <TreeBotLogo active={isLogoActive} />
+            <span className="brand-name">
+              Jeeva<span className="brand-ai">AI</span>
+            </span>
           </a>
 
           {/* DESKTOP LINKS */}
@@ -219,93 +225,122 @@ useEffect(() => {
         .logo {
           display: flex;
           align-items: center;
-          gap: 9px;
+          gap: 10px;
           text-decoration: none;
           flex-shrink: 0;
           position: relative;
         }
 
         .logo-orb {
-          width: 48px;
-          height: 48px;
+          width: 50px;
+          height: 50px;
           position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
           overflow: hidden;
           border-radius: 50%;
-          transition: transform .45s ease;
+          background: radial-gradient(circle, rgba(7,94,84,0.08) 0%, rgba(7,94,84,0) 70%);
+          transition: transform .45s ease, box-shadow .45s ease;
         }
 
-        .logo:hover .logo-orb {
-          transform: rotate(-8deg) scale(1.08);
+        .logo:hover .logo-orb,
+        .logo-orb.is-active {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 2px rgba(7, 94, 84, 0.18);
         }
 
         .logo-layer {
           position: absolute;
-          inset: 0;
+          inset: 4px;
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: opacity .65s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+          border-radius: 50%;
+          transition: opacity .6s ease, transform .75s cubic-bezier(.2,.8,.2,1);
         }
 
         .logo-layer img {
           width: 100%;
           height: 100%;
           object-fit: contain;
+          border-radius: 50%;
         }
 
-        .is-drop {
+        /* Default: Tree दिसेल */
+        .is-tree {
           opacity: 1;
           transform: scale(1) rotate(0deg);
+          z-index: 2;
         }
 
-        .is-tree {
+        /* Default: Chatbot लपलेला असेल */
+        .is-bot {
           opacity: 0;
-          transform: scale(.5) rotate(-35deg);
+          transform: scale(0.3) rotate(180deg);
+          z-index: 1;
         }
 
-        .logo:hover .is-drop,
-        .logo:focus .is-drop,
-        .logo-orb.show-tree .is-drop {
-          opacity: 0;
-          transform: scale(.5) rotate(35deg);
-        }
-
+        /* Hover: Tree गोल फिरत (circular) बाहेर जाईल */
         .logo:hover .is-tree,
         .logo:focus .is-tree,
-        .logo-orb.show-tree .is-tree {
+        .logo-orb.is-active .is-tree {
+          opacity: 0;
+          transform: scale(0.3) rotate(-360deg);
+          z-index: 1;
+          animation: treeExitCircle 0.8s cubic-bezier(.2,.8,.2,1) forwards;
+        }
+
+        /* Hover: Chatbot गोल फिरत (circular) आत येईल */
+        .logo:hover .is-bot,
+        .logo:focus .is-bot,
+        .logo-orb.is-active .is-bot {
           opacity: 1;
-          transform: scale(1) rotate(0deg);
+          transform: scale(1) rotate(360deg);
+          z-index: 2;
+          animation: botEnterCircle 0.8s cubic-bezier(.2,.8,.2,1) forwards;
         }
 
         .logo-glow {
           position: absolute;
           inset: 0;
           border-radius: 50%;
-          border: 1px solid rgba(7,94,84,.2);
+          border: 1.5px solid rgba(7,94,84,.35);
           opacity: 0;
           transform: scale(.75);
           pointer-events: none;
+          z-index: 3;
         }
 
-        .logo:hover .logo-glow {
-          animation: logoPulse .8s ease-out;
+        .logo:hover .logo-glow,
+        .logo-orb.is-active .logo-glow {
+          animation: logoPulse 1.2s ease-out infinite;
         }
 
+        /* Brand Name matching JeevaAI image */
         .brand-name {
-          font-family: 'Elsie Swash Caps', cursive;
-          font-size: 29px;
+          font-family: 'Elsie Swash Caps', 'Elsie', Georgia, serif;
+          font-size: 31px;
           font-weight: 900;
           color: #075E54;
-          letter-spacing: -1px;
+          letter-spacing: -0.5px;
+          line-height: 1;
           white-space: nowrap;
+          display: inline-flex;
+          align-items: baseline;
           transition: letter-spacing .3s ease, transform .3s ease;
         }
 
+        .brand-ai {
+          font-family: 'Elsie', Georgia, serif;
+          font-style: normal;
+          font-weight: 700;
+          letter-spacing: -1.5px;
+          margin-left: -1px;
+        }
+
         .logo:hover .brand-name {
-          letter-spacing: 0;
+          letter-spacing: 0px;
           transform: translateY(-2px);
         }
 
@@ -490,14 +525,38 @@ useEffect(() => {
           }
         }
 
-        @keyframes logoPulse {
+        /* Tree ने पूर्ण 360° गोल फिरत बाहेर जाणे */
+        @keyframes treeExitCircle {
           0% {
-            opacity: .7;
-            transform: scale(.75);
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
           }
           100% {
             opacity: 0;
-            transform: scale(1.5);
+            transform: scale(0.3) rotate(-360deg);
+          }
+        }
+
+        /* Chatbot ने पूर्ण 360° गोल फिरत आत येणे */
+        @keyframes botEnterCircle {
+          0% {
+            opacity: 0;
+            transform: scale(0.3) rotate(180deg);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+          }
+        }
+
+        @keyframes logoPulse {
+          0% {
+            opacity: .8;
+            transform: scale(.8);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(1.45);
           }
         }
 
@@ -537,7 +596,7 @@ useEffect(() => {
           }
 
           .brand-name {
-            font-size: 26px;
+            font-size: 27px;
           }
         }
 
@@ -547,8 +606,8 @@ useEffect(() => {
           }
 
           .logo-orb {
-            width: 42px;
-            height: 42px;
+            width: 43px;
+            height: 43px;
           }
 
           .brand-name {
