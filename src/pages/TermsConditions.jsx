@@ -29,7 +29,7 @@ const sections = [
       <>
         <p>
           Jeeva AI is an AI-powered WhatsApp enquiry and counselling
-          platform used by Pratham Foundation.
+          platform used by Softcrowd Technologies.
         </p>
         <p>
           The platform supports English, Hindi and Marathi to help
@@ -63,7 +63,7 @@ const sections = [
           </li>
           <li>
             For important decisions, users should verify information
-            with an authorised representative of Pratham Foundation.
+            with an authorised representative of Softcrowd Technologies.
           </li>
         </ul>
       </>
@@ -247,7 +247,7 @@ const sections = [
               Organisation
             </span>
             <p className="mt-1 text-sm font-bold text-gray-900">
-              Pratham Foundation
+              Softcrowd Technologies
             </p>
           </div>
 
@@ -265,10 +265,10 @@ const sections = [
               Email
             </span>
             <a
-              href="mailto:softcrowdtech@gmail.com"
+              href="mailto:jeeva.voiceai@gmail.com"
               className="mt-1 block text-sm font-bold text-[#075E54] hover:underline"
             >
-              softcrowdtech@gmail.com
+              jeeva.voiceai@gmail.com
             </a>
           </div>
 
@@ -277,7 +277,7 @@ const sections = [
               Phone
             </span>
             <p className="mt-1 text-sm font-bold text-gray-900">
-              +91 98906 69143
+              +91 8007770031
             </p>
           </div>
         </div>
@@ -304,7 +304,7 @@ export default function TermsConditions() {
                 Jeeva AI
               </span>
               <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400">
-                By Pratham Foundation
+                By Softcrowd Technologies
               </span>
             </div>
           </a>
@@ -351,7 +351,7 @@ export default function TermsConditions() {
                 </p>
 
                 <a
-                  href="mailto:softcrowdtech@gmail.com"
+                  href="mailto:jeeva.voiceai@gmail.com"
                   className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-[#075E54] hover:underline"
                 >
                   Contact support
@@ -394,7 +394,7 @@ export default function TermsConditions() {
                 <span>
                   Organisation:{" "}
                   <strong className="font-bold text-gray-600">
-                    Pratham Foundation
+                    Softcrowd Technologies
                   </strong>
                 </span>
               </div>
@@ -411,7 +411,7 @@ export default function TermsConditions() {
                 , an AI-powered WhatsApp enquiry and counselling
                 platform used by{" "}
                 <strong className="font-bold text-gray-900">
-                  Pratham Foundation
+                  Softcrowd Technologies
                 </strong>
                 . The platform supports communication in English,
                 Hindi and Marathi.
@@ -453,7 +453,7 @@ export default function TermsConditions() {
                 </div>
 
                 <a
-                  href="mailto:softcrowdtech@gmail.com"
+                  href="mailto:jeeva.voiceai@gmail.com"
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#075E54] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#064C44]"
                 >
                   <Mail size={16} />
@@ -472,7 +472,7 @@ export default function TermsConditions() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
 
           <p>
-            © 2026 Jeeva AI. Powered by Pratham Foundation.
+            © 2026 Jeeva AI. Powered by Softcrowd Technologies.
           </p>
 
           <a

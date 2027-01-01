@@ -69,7 +69,7 @@
 //     title: "5. Human Staff Access",
 //     content: (
 //       <>
-//         <p>Where necessary, authorised staff members of Pratham Foundation may review enquiry details and conversation history to respond to your questions, provide assistance or follow up on your request.</p>
+//         <p>Where necessary, authorised staff members of Softcrowd Technologies may review enquiry details and conversation history to respond to your questions, provide assistance or follow up on your request.</p>
 //         <p>Access to enquiry information should be limited to authorised personnel who need it for their work.</p>
 //       </>
 //     ),
@@ -80,7 +80,7 @@
 //     content: (
 //       <>
 //         <p>Information may be stored in the systems used to operate Jeeva AI and manage enquiries.</p>
-//         <p>Information is kept only as long as needed for the purposes in this policy, or as required by law. You can ask us to delete your enquiry details and conversation history by emailing softcrowdtech@gmail.com from any email address and mentioning your WhatsApp number. We may verify that the number is yours. To stop receiving messages from us, email the same address.</p>
+//         <p>Information is kept only as long as needed for the purposes in this policy, or as required by law. You can ask us to delete your enquiry details and conversation history by emailing jeeva.voiceai@gmail.com from any email address and mentioning your WhatsApp number. We may verify that the number is yours. To stop receiving messages from us, email the same address.</p>
 //       </>
 //     ),
 //   },
@@ -127,10 +127,10 @@
 //     content: (
 //       <>
 //         <p>For privacy questions, data requests or complaints, contact:</p>
-//         <p><strong>Organisation:</strong> Pratham Foundation</p>
+//         <p><strong>Organisation:</strong> Softcrowd Technologies</p>
 //         <p><strong>Platform:</strong> Jeeva AI</p>
-//         <p><strong>Email:</strong> softcrowdtech@gmail.com</p>
-//         <p><strong>Phone:</strong> +91 98906 69143</p>
+//         <p><strong>Email:</strong> jeeva.voiceai@gmail.com</p>
+//         <p><strong>Phone:</strong> +91 8007770031</p>
 //         <p>This Privacy Policy may be updated from time to time. Any revised version will be published on this page with an updated effective date.</p>
 //       </>
 //     ),
@@ -169,7 +169,7 @@
 //         <div className="mb-8 rounded-2xl border border-[#DCEBE2] bg-white p-6">
 //           <p className="text-sm leading-7 text-[#52665D]">
 //             Jeeva AI is an AI-powered WhatsApp enquiry and counselling
-//             platform used by <strong>Pratham Foundation</strong>. It supports
+//             platform used by <strong>Softcrowd Technologies</strong>. It supports
 //             communication in English, Hindi and Marathi. This policy applies
 //             to information processed through the platform and its related
 //             communication channels.
@@ -208,7 +208,7 @@
 //             Contact the Jeeva AI team for privacy-related assistance.
 //           </p>
 //           <a
-//             href="mailto:softcrowdtech@gmail.com"
+//             href="mailto:jeeva.voiceai@gmail.com"
 //             className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#075E54] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#128C7E]"
 //           >
 //             <Mail size={17} />
@@ -319,7 +319,7 @@ const sections = [
     content: (
       <>
         <p>
-          Where necessary, authorised staff members of Pratham Foundation
+          Where necessary, authorised staff members of Softcrowd Technologies
           may review enquiry details and conversation history to respond
           to your questions, provide assistance or follow up on your request.
         </p>
@@ -345,8 +345,8 @@ const sections = [
         <p>
           You can ask us to delete your enquiry details and conversation
           history by emailing{" "}
-          <a href="mailto:softcrowdtech@gmail.com">
-            softcrowdtech@gmail.com
+          <a href="mailto:jeeva.voiceai@gmail.com">
+            support@jeeva.voiceai
           </a>{" "}
           from any email address and mentioning your WhatsApp number.
           We may verify that the number is yours. To stop receiving
@@ -421,7 +421,7 @@ const sections = [
               Organisation
             </span>
             <p className="mt-1 text-sm font-bold text-gray-900">
-              Pratham Foundation
+              Softcrowd Technologies
             </p>
           </div>
 
@@ -439,10 +439,10 @@ const sections = [
               Email
             </span>
             <a
-              href="mailto:softcrowdtech@gmail.com"
+              href="mailto:jeeva.voiceai@gmail.com"
               className="mt-1 block text-sm font-bold text-[#075E54] hover:underline"
             >
-              softcrowdtech@gmail.com
+              contact@jeeva.voiceai
             </a>
           </div>
 
@@ -451,7 +451,7 @@ const sections = [
               Phone
             </span>
             <p className="mt-1 text-sm font-bold text-gray-900">
-              +91 98906 69143
+              +91 8007770031
             </p>
           </div>
         </div>
@@ -485,7 +485,7 @@ export default function PrivacyPolicy() {
               </span>
 
               <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                By Pratham Foundation
+                By Softcrowd Technologies
               </span>
             </div>
           </a>
@@ -532,7 +532,7 @@ export default function PrivacyPolicy() {
                 </p>
 
                 <a
-                  href="mailto:softcrowdtech@gmail.com"
+                  href="mailto:jeeva.voiceai@gmail.com"
                   className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-[#075E54] hover:underline"
                 >
                   Contact support
@@ -574,7 +574,7 @@ export default function PrivacyPolicy() {
                 <span>
                   Organisation:{" "}
                   <strong className="font-bold text-gray-600">
-                    Pratham Foundation
+                    Softcrowd Technologies
                   </strong>
                 </span>
               </div>
@@ -587,7 +587,7 @@ export default function PrivacyPolicy() {
                 Jeeva AI is an AI-powered WhatsApp enquiry and counselling
                 platform used by{" "}
                 <strong className="font-bold text-gray-900">
-                  Pratham Foundation
+                  Softcrowd Technologies
                 </strong>
                 . It supports communication in English, Hindi and Marathi.
                 This policy applies to information processed through the
@@ -630,7 +630,7 @@ export default function PrivacyPolicy() {
                 </div>
 
                 <a
-                  href="mailto:softcrowdtech@gmail.com"
+                  href="mailto:jeeva.voiceai@gmail.com"
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#075E54] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#064C44]"
                 >
                   <Mail size={16} />
@@ -648,7 +648,7 @@ export default function PrivacyPolicy() {
       <footer className="border-t border-gray-200 bg-[#FAFBFA]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            © 2026 Jeeva AI. Powered by Pratham Foundation.
+            © 2026 Jeeva AI. Powered by Softcrowd Technologies.
           </p>
 
           <a

@@ -468,7 +468,7 @@ export default function Hero({ demoHref = "#demo", chatbotHref = "#chatbot" }) {
     <section id="home" className="hero">
       <style>{CSS}</style>
       <div className="hero__stage">
-        <img className="hero__bg" src={BG} alt="Jeeva AI WhatsApp chat for Pratham Foundation" />
+        <img className="hero__bg" src={BG} alt="Jeeva AI WhatsApp chat for Softcrowd Technologies" />
 
         <svg className="hero__overlay" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
           <rect x="82" y="165" width="304" height="52" rx="26" fill="none" stroke="#2fbf74" strokeWidth="1.6" />
@@ -519,7 +519,7 @@ export default function Hero({ demoHref = "#demo", chatbotHref = "#chatbot" }) {
           <path d="M266 734 V768 M521 734 V768" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
 
           <text x="81" y="814" fontSize="17" fill="#d5e6de" textLength="456" lengthAdjust="spacingAndGlyphs">
-            Used by <tspan fontWeight="600" fill="#fff">Pratham Foundation</tspan> · Built by{" "}
+            Used by <tspan fontWeight="600" fill="#fff">Softcrowd Technologies</tspan> · Built by{" "}
             <tspan fontWeight="600" fill="#fff">Softcrowd Technologies</tspan>
           </text>
           <path d="M552 809 H632" stroke="#ffffff" strokeOpacity="0.3" />
